@@ -1,0 +1,141 @@
+/* ===== Design tokens ===== */
+:root {
+  --color-primary: #0b57d0;
+  --color-on-primary: #ffffff;
+  --color-primary-dark: #12306b;
+  --color-bg: #f4f7fc;
+  --color-surface: rgba(255, 255, 255, 0.72);
+  --color-text: #1a1a1a;
+  --color-border: #c5cde0;
+  --font-base: "Segoe UI", Arial, sans-serif;
+  --text-sm: 0.9rem;
+  --text-md: 1rem;
+  --text-xl: clamp(1.5rem, 4vw, 2.25rem);
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --shadow-soft: 0 6px 20px rgba(18, 48, 107, 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-primary: #8ab4f8;
+    --color-on-primary: #0f1624;
+    --color-primary-dark: #0b1b3d;
+    --color-bg: #0f1624;
+    --color-surface: rgba(30, 41, 64, 0.7);
+    --color-text: #f1f4fb;
+    --color-border: #3a4663;
+    --shadow-soft: 0 6px 20px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* ===== Base (mobile first, 320px and up) ===== */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-base);
+  font-size: var(--text-md);
+  color: var(--color-text);
+  background:
+    radial-gradient(circle at 15% 10%, rgba(11, 87, 208, 0.18), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(120, 70, 220, 0.15), transparent 45%),
+    var(--color-bg);
+}
+
+h1 { font-size: var(--text-xl); margin: 0; }
+a { color: var(--color-primary); }
+:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+
+header, footer {
+  background: var(--color-primary-dark);
+  color: #ffffff;
+  padding: var(--space-3);
+}
+header a, footer a { color: #ffffff; }
+nav ul { display: flex; flex-wrap: wrap; gap: var(--space-3); padding: 0; margin: var(--space-2) 0 0; list-style: none; }
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+}
+
+main {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: 0;
+}
+
+/* Glass cards */
+aside,
+main > section {
+  background: var(--color-surface);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  padding: var(--space-3);
+  min-width: 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+aside { width: auto; }
+main > section:hover { transform: translateY(-2px); }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { border: 1px solid var(--color-border); padding: var(--space-2); text-align: left; }
+
+fieldset { min-width: 0; border: 1px solid var(--color-border); border-radius: var(--radius-sm); }
+input[type="text"], input[type="email"], select, textarea { width: 100%; max-width: 100%; padding: var(--space-2); border-radius: var(--radius-sm); border: 1px solid var(--color-border); }
+
+button {
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+button:hover { filter: brightness(1.1); }
+
+dialog {
+  width: min(420px, 90vw);
+  background: var(--color-bg);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+dialog::backdrop { background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(4px); }
+
+/* ===== Tablet: 768px ===== */
+@media (min-width: 768px) {
+  .layout { flex-direction: row; align-items: flex-start; }
+  aside { width: 220px; flex-shrink: 0; }
+  main { flex: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ===== Laptop: 1024px ===== */
+@media (min-width: 1024px) {
+  .layout { padding: var(--space-4); gap: var(--space-4); }
+  aside { width: 260px; }
+}
+
+/* ===== Large desktop: 1440px ===== */
+@media (min-width: 1440px) {
+  .layout { max-width: 1440px; margin: 0 auto; }
+  main { gap: var(--space-4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
