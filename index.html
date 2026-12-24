@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enterprise Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; color: #1a1a1a; }
+    a, button, input, select, textarea { font-size: 1rem; }
+    :focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
+    .skip-link { position: absolute; left: -999px; }
+    .skip-link:focus { left: 0; background: #fff; padding: 8px; }
+    header, footer { background: #12306b; color: #fff; padding: 12px 20px; }
+    header a, footer p { color: #fff; }
+    nav ul { list-style: none; display: flex; gap: 16px; padding: 0; margin: 8px 0 0; }
+    .layout { display: flex; }
+    aside { width: 220px; background: #eef2fa; padding: 16px; }
+    main { flex: 1; padding: 20px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #555; padding: 8px; text-align: left; }
+    th { background: #dfe6f5; }
+    fieldset { margin-bottom: 16px; }
+    label { display: block; margin-top: 8px; }
+    .hint { font-size: 0.9rem; color: #333; }
+    button { padding: 8px 14px; background: #0b57d0; color: #fff; border: 0; border-radius: 4px; }
+    dialog { max-width: 420px; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header>
+    <h1>Enterprise Dashboard</h1>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#reports">Reports</a></li>
+        <li><a href="#settings">Settings</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <aside aria-labelledby="sidebar-title">
+      <h2 id="sidebar-title">Quick links</h2>
+      <ul>
+        <li><a href="#reports">Sales report</a></li>
+        <li><a href="#settings">Profile settings</a></li>
+      </ul>
+    </aside>
+
+    <main id="main-content">
+      <section id="reports" aria-labelledby="reports-title">
+        <h2 id="reports-title">Reports</h2>
+        <article>
+          <h3>Monthly sales</h3>
+          <table>
+            <caption>Sales by region for the last quarter</caption>
+            <thead>
+              <tr>
+                <th scope="col">Region</th>
+                <th scope="col">Orders</th>
+                <th scope="col">Revenue</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">North</th><td>120</td><td>$12,400</td></tr>
+              <tr><th scope="row">South</th><td>98</td><td>$9,800</td></tr>
+              <tr><th scope="row">West</th><td>143</td><td>$15,100</td></tr>
+            </tbody>
+          </table>
+          <p><button type="button" id="open-modal">View details</button></p>
+        </article>
+      </section>
+
+      <section id="settings" aria-labelledby="settings-title">
+        <h2 id="settings-title">Profile settings</h2>
+        <form action="#" method="post">
+          <fieldset>
+            <legend>Personal details</legend>
+            <label for="full-name">Full name</label>
+            <input type="text" id="full-name" name="full-name" required autocomplete="name">
+
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" required aria-describedby="email-hint" autocomplete="email">
+            <span id="email-hint" class="hint">We will only use this to send report updates.</span>
+
+            <label for="department">Department</label>
+            <select id="department" name="department" required>
+              <option value="">Choose a department</option>
+              <option value="sales">Sales</option>
+              <option value="support">Support</option>
+              <option value="it">IT</option>
+            </select>
+          </fieldset>
+
+          <fieldset>
+            <legend>Email notifications</legend>
+            <label><input type="radio" name="notify" value="daily" checked> Daily</label>
+            <label><input type="radio" name="notify" value="weekly"> Weekly</label>
+            <label><input type="radio" name="notify" value="never"> Never</label>
+          </fieldset>
+
+          <label for="comments">Comments</label>
+          <textarea id="comments" name="comments" rows="4" cols="40" maxlength="300"></textarea>
+
+          <p><button type="submit">Save settings</button></p>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="details-dialog" aria-labelledby="dialog-title">
+    <h2 id="dialog-title">Sales details</h2>
+    <p>The West region had the highest revenue this quarter.</p>
+    <button type="button" id="close-modal" aria-label="Close dialog">Close</button>
+  </dialog>
+
+  <footer>
+    <p>&copy; 2026 Enterprise Dashboard</p>
+  </footer>
+
+  <script>
+    var dialog = document.getElementById("details-dialog");
+    document.getElementById("open-modal").addEventListener("click", function () {
+      dialog.showModal();
+    });
+    document.getElementById("close-modal").addEventListener("click", function () {
+      dialog.close();
+    });
+  </script>
+</body>
+</html>
