@@ -139,6 +139,10 @@ th {
   background: var(--color-primary-dark);
   color: #ffffff;
 }
+button {
+  background: #0b57d0;
+  color: #ffffff;
+}
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
