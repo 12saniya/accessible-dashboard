@@ -147,3 +147,8 @@ button {
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+button,
+button:hover {
+  background: #0b57d0;
+  color: #ffffff;
+}
